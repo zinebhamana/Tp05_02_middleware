@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="DateServer"
+    targetNamespace="urn:DateServer"
+    xmlns:typens="urn:DateServer"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+    <!-- ============================================ -->
+    <!-- DÉFINITION DES TYPES (si nécessaire)         -->
+    <!-- ============================================ -->
+    <types>
+        <xsd:schema targetNamespace="urn:DateServer">
+            <!-- Définition du type de retour pour retourDate -->
+            <xsd:complexType name="DateInfo">
+                <xsd:all>
+                    <xsd:element name="serveur" type="xsd:string"/>
+                    <xsd:element name="date" type="xsd:string"/>
+                    <xsd:element name="heure" type="xsd:string"/>
+                    <xsd:element name="message" type="xsd:string"/>
+                </xsd:all>
+            </xsd:complexType>
+        </xsd:schema>
+    </types>
+
+    <!-- ============================================ -->
+    <!-- MESSAGES (définition des entrées/sorties)    -->
+    <!-- ============================================ -->
+    
+    <!-- Message pour retourDate (pas de paramètre d'entrée) -->
+    <message name="retourDateRequest">
+    </message>
+    
+    <!-- Message pour retourDateResponse -->
+    <message name="retourDateResponse">
+        <part name="return" type="typens:DateInfo"/>
+    </message>
+    
+    <!-- Message pour getDateSeule -->
+    <message name="getDateSeuleRequest">
+    </message>
+    
+    <message name="getDateSeuleResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+    
+    <!-- Message pour getHeure -->
+    <message name="getHeureRequest">
+    </message>
+    
+    <message name="getHeureResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+    
+    <!-- Message pour getDateTimeComplete -->
+    <message name="getDateTimeCompleteRequest">
+    </message>
+    
+    <message name="getDateTimeCompleteResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+    
+    <!-- Message pour direBonjour avec paramètre -->
+    <message name="direBonjourRequest">
+        <part name="nom" type="xsd:string"/>
+    </message>
+    
+    <message name="direBonjourResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+
+    <!-- ============================================ -->
+    <!-- PORT TYPE (interface du service)             -->
+    <!-- ============================================ -->
+    <portType name="DateServerPortType">
+        
+        <operation name="retourDate">
+            <input message="typens:retourDateRequest"/>
+            <output message="typens:retourDateResponse"/>
+        </operation>
+        
+        <operation name="getDateSeule">
+            <input message="typens:getDateSeuleRequest"/>
+            <output message="typens:getDateSeuleResponse"/>
+        </operation>
+        
+        <operation name="getHeure">
+            <input message="typens:getHeureRequest"/>
+            <output message="typens:getHeureResponse"/>
+        </operation>
+        
+        <operation name="getDateTimeComplete">
+            <input message="typens:getDateTimeCompleteRequest"/>
+            <output message="typens:getDateTimeCompleteResponse"/>
+        </operation>
+        
+        <operation name="direBonjour">
+            <input message="typens:direBonjourRequest"/>
+            <output message="typens:direBonjourResponse"/>
+        </operation>
+        
+    </portType>
+
+    <!-- ============================================ -->
+    <!-- BINDING (liaison SOAP)                       -->
+    <!-- ============================================ -->
+    <binding name="DateServerBinding" type="typens:DateServerPortType">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        
+        <operation name="retourDate">
+            <soap:operation soapAction="urn:DateServerAction"/>
+            <input>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="getDateSeule">
+            <soap:operation soapAction="urn:DateServerAction"/>
+            <input>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="getHeure">
+            <soap:operation soapAction="urn:DateServerAction"/>
+            <input>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="getDateTimeComplete">
+            <soap:operation soapAction="urn:DateServerAction"/>
+            <input>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="direBonjour">
+            <soap:operation soapAction="urn:DateServerAction"/>
+            <input>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body namespace="urn:DateServer" use="encoded"
+                    encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+    </binding>
+
+    <!-- ============================================ -->
+    <!-- SERVICE (point d'accès)                      -->
+    <!-- ============================================ -->
+    <service name="DateServerService">
+        <port name="DateServerPort" binding="typens:DateServerBinding">
+            <!-- ADRESSE DU SERVICE - À MODIFIER SELON VOTRE CONFIGURATION -->
+            <soap:address location="http://localhost/soap_server.php"/>
+        </port>
+    </service>
+
+</definitions>
